@@ -1,25 +1,19 @@
 const express = require('express');
 const router = express.Router();
-
+const penulisController = require('../controller/penulisController');
 const komikController = require('../controller/komikController');
-const userController = require("../controller/userController");
-const authMiddleware = require("../middleware/authMiddleware");
-const genreController = require("../controller/genreController");
+const genreController = require('../controller/genreController');
+const authMiddleware = require('../middleware/authMiddleware');
 
-router.post("/register", userController.register);
-router.post("/login", userController.login);
+router.post("/register", penulisController.register);
+router.post("/login", penulisController.login);
 
-//public
-router.get("/Komik", komikController.getAllKomik);
-router.get("/Komik/:id", komikController.getKomikById);
-router.get("/genre", genreController.getAllGenre);
-router.get("/genre/:id", genreController.getGenreById);
+router.get("/genre", authMiddleware, genreController.getAll);
+router.post("/genre", authMiddleware, genreController.create);
+router.put("/genre/:id", authMiddleware, genreController.update);
+router.delete("/genre/:id", authMiddleware, genreController.remove);
 
-//protected
-router.post("/Komik", authMiddleware, komikController.createKomik);
-router.put("/Komik/:id", authMiddleware, komikController.updateKomik);
-router.delete("/Komik/:id", authMiddleware, komikController.deleteKomik);
-router.post("/genre", authMiddleware, genreController.createGenre);
-router.put("/genre/:id", authMiddleware, genreController.updateGenre);
-router.delete("/genre/:id", authMiddleware, genreController.deleteGenre);
-module.exports = router;
+router.get("/komik", authMiddleware, komikController.getAll);
+router.post("/komik", authMiddleware, komikController.create);
+router.put("/komik/:id", authMiddleware, komikController.update);
+router.delete("/komik/:id", authMiddleware, komikController.remove);
