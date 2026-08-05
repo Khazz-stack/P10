@@ -1,14 +1,14 @@
-module.exports = (sequelize, DataTypes) => { 
+module.exports = (sequelize, DataTypes) => {
     const Penulis = sequelize.define("Penulis", {
         id: {
-        type: DataTypes.INTEGER,
-        primaryKey: true,
-        autoIncrement: true
+            type: DataTypes.INTEGER,
+            autoIncrement: true,
+            primaryKey: true
         },
         nama: {
             type: DataTypes.STRING,
             allowNull: false
-        },  
+        },
         email: {
             type: DataTypes.STRING,
             allowNull: false,
@@ -19,9 +19,10 @@ module.exports = (sequelize, DataTypes) => {
             allowNull: false
         }
     }, {
-    tableName: "penulis",
-    timestamps: true
+        tableName: 'penulis',
+        timestamps: false
     });
+
     Penulis.associate = (models) => {
         Penulis.hasMany(models.Komik, {
             foreignKey: 'penulis_id',
@@ -29,5 +30,5 @@ module.exports = (sequelize, DataTypes) => {
         });
     };
 
-    return Penulis;
+    return Penulis; // WAJIB ADA: Biar gak undefined
 };
