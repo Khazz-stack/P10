@@ -5,23 +5,23 @@ const jwt = require("jsonwebtoken");
 const Penulis = db.Penulis;
 
 async function register(req, res) {
-    try {
+  try {
     const { nama, email, password } = req.body;
 
     if (!nama || !email || !password) {
-    return res.status(400).json({
+      return res.status(400).json({
         message: "Nama, email, dan password wajib diisi."
-    });
+      });
     }
 
     const existingPenulis = await Penulis.findOne({
-    where: { email }
+      where: { email }
     });
 
     if (existingPenulis) {
-    return res.status(400).json({
+      return res.status(400).json({
         message: "Email sudah terdaftar."
-});
+      });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
@@ -87,7 +87,7 @@ async function login(req, res) {
       },
       process.env.JWT_SECRET,
       {
-        expiresIn: process.env.JWT_EXPIRES
+        expiresIn: process.env.JWT_EXPIRES_IN
       }
     );
 
