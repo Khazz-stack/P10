@@ -106,14 +106,14 @@ async function remove(req, res) {
     });
   } catch (error) {
     return res.status(500).json({
-    message: error.message
+      message: error.message
     });
-    }
+  }
 }
 
 module.exports = {
-    getAll,
-    create,
-    update,
-    remove
+  getAll,
+  create,
+  update,
+  remove
 };
