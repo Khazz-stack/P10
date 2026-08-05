@@ -2,8 +2,8 @@ module.exports = (sequelize, DataTypes) => {
     const Komik = sequelize.define("Komik", {
         id: {
             type: DataTypes.INTEGER,
-            primaryKey: true,
-            autoIncrement: true
+            autoIncrement: true,
+            primaryKey: true
         },
         judul: {
             type: DataTypes.STRING,
@@ -11,37 +11,34 @@ module.exports = (sequelize, DataTypes) => {
         },
         sinopsis: {
             type: DataTypes.TEXT,
-            allowNull: false
+            allowNull: true
         },
         tahun_terbit: {
             type: DataTypes.INTEGER,
-            allowNull: false
+            allowNull: true
         },
         penulis_id: {
             type: DataTypes.INTEGER,
             allowNull: false
-        }, 
-        genre_id: {
-            type: DataTypes.INTEGER,
-            allowNull: false
         }
     }, {
-        tableName: "komik",
-        timestamps: true
+        tableName: 'komik',
+        timestamps: false
     });
 
     Komik.associate = (models) => {
         Komik.belongsTo(models.Penulis, {
-            foreignKey: "penulis_id",
-            as: "penulis"
+            foreignKey: 'penulis_id',
+            as: 'penulis'
         });
-        Komik.belongsToMany(models.Genre, {
-            through: "Komik_Genre",
-            foreignKey: "komik_id",
-            otherKey: "genre_id",
-            as: "genre"
-        });
-    }
 
-    return Komik;
+        Komik.belongsToMany(models.Genre, {
+            through: 'KomikGenre',
+            foreignKey: 'komik_id',
+            otherKey: 'genre_id',
+            as: 'genre'
+        });
+    };
+
+    return Komik; // WAJIB ADA: Biar gak undefined
 };
