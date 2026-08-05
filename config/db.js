@@ -1,16 +1,17 @@
 const db = require('../models');
 
 async function connectDatabase() {
-    try {
+  try {
     await db.sequelize.authenticate();
     console.log('Database connection successfully.');
 
     await db.sequelize.sync({ alter: true });
     console.log('Database synchronized .');
-    } catch (err) {
+    
+  } catch (err) {
     console.error('Database connection failed:', err.message);
     process.exit(1);
-    }
+  }
 }
 
-module.exports = connectDatabase; 
+module.exports = connectDatabase;
